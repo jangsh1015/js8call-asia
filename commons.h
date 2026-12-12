@@ -18,6 +18,7 @@
 #define JS8_RING_BUFFER    1       // use a ring buffer instead of clearing the decode frames
 #define JS8_DECODE_THREAD  1       // use a separate thread for decode process handling
 #define JS8_ALLOW_EXTENDED 1       // allow extended latin-1 capital charset
+#define JS8_ALLOW_UNICODE  1       // allow any printable character in the transmit box (Korean, Japanese, Chinese typing)
 #define JS8_AUTO_SYNC      1       // enable the experimental auto sync feature
 
 #ifdef QT_DEBUG

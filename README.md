@@ -15,6 +15,7 @@ JS8Call Asia는 한국·일본·중국 운용자를 위한 **Windows용 JS8Call 
 | --- | --- |
 | 화면 언어 | **Asia → Languages**에서 한국어·日本語·中文·English 전환. 선택은 저장됩니다. |
 | 번역 송신 | **Asia → Translate to English** (Ctrl+T): 송신창의 한글·일본어·중국어를 영어로 바꿔 줍니다. |
+| 모국어 입력 | 송신창에 한글·일본어·중국어를 조합 그대로 입력할 수 있습니다(입력 중인 글자가 지워지지 않음). 보낼 때는 Ctrl+T 또는 자동 번역으로 영어가 됩니다. |
 | 자동 번역 | **Asia → Auto-translate before sending**: 송신 직전에 자동으로 영어로 바꿔 보냅니다. |
 | 설정 안내서 | **Asia → Setup guide**: 무전기·오디오·40m 설정을 4개 언어로 앱 안에서 바로 봅니다. |
 | 범용 | IC-705 같은 특정 기종·리눅스 경로에 묶이지 않은 일반 Windows 빌드입니다. |
@@ -44,6 +45,7 @@ JS8Call Asia is a public **Windows build of JS8Call** made for operators in Kore
 
 - **Asia → Languages** switches the interface between 한국어, 日本語, 中文 and English; the choice is remembered.
 - **Asia → Translate to English** (Ctrl+T) turns the text in the transmit box into English.
+- The transmit box accepts Korean, Japanese and Chinese typing normally: the character you are composing (ㅇ → 녕 …) stays while you choose it, and Ctrl+T or auto-translate turns it into English before sending.
 - **Asia → Auto-translate before sending** translates just before the message goes out.
 - **Asia → Setup guide** shows the radio / audio / 40 m instructions in the current language.
 - Generic build: nothing is tied to one radio model or to Linux device paths.

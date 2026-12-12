@@ -10,6 +10,8 @@
 #include <QColor>
 #include <QFont>
 
+class QInputMethodEvent;
+
 void setTextEditFont(QTextEdit *edit, QFont font);
 void setTextEditStyle(QTextEdit *edit, QColor fg, QColor bg, QFont font);
 void highlightBlock(QTextBlock block, QFont font, QColor foreground, QColor background);
@@ -74,17 +76,21 @@ public:
     void highlight();
 
     bool eventFilter(QObject */*o*/, QEvent *e);
+    void inputMethodEvent(QInputMethodEvent *e) override;
 
 public slots:
     void on_selectionChanged();
     void on_textContentsChanged(int pos, int rem, int add);
 
 private:
+    void normalizeContents();
+
     QString m_lastText;
     int m_sent;
     QString m_textSent;
     bool m_protected;
     bool m_dirty;
+    bool m_composing;
     QFont m_font;
     QColor m_fg;
     QColor m_bg;

@@ -5,6 +5,7 @@
 
 #include <iterator>
 #include <QDebug>
+#include <QInputMethodEvent>
 
 
 void setTextEditFont(QTextEdit *edit, QFont font){
@@ -91,7 +92,9 @@ void highlightBlock(QTextBlock block, QFont font, QColor foreground, QColor back
 TransmitTextEdit::TransmitTextEdit(QWidget *parent):
     QTextEdit(parent),
     m_sent { 0 },
-    m_protected { false }
+    m_protected { false },
+    m_dirty { false },
+    m_composing { false }
 {
     connect(this, &QTextEdit::selectionChanged, this, &TransmitTextEdit::on_selectionChanged);
     connect(this, &QTextEdit::cursorPositionChanged, this, &TransmitTextEdit::on_selectionChanged);
@@ -239,12 +242,39 @@ void TransmitTextEdit::on_selectionChanged(){
     setProtected(shouldProtect);
 }
 
+// override
+void TransmitTextEdit::inputMethodEvent(QInputMethodEvent *e){
+    // A Korean / Japanese / Chinese IME keeps the character being composed in a
+    // preedit of its own. Touching the document (filtering characters, rewriting
+    // the text, or re-running the block highlight) while that composition is in
+    // progress makes the IME drop it, so the text that finally gets committed
+    // disappears. Leave the document alone until the composition is committed.
+    m_composing = !e->preeditString().isEmpty();
+    QTextEdit::inputMethodEvent(e);
+    m_composing = !e->preeditString().isEmpty();
+
+    if(!m_composing){
+        // Commit (or composition cancelled): now it is safe to clean up.
+        normalizeContents();
+    }
+}
+
 // slot
 void TransmitTextEdit::on_textContentsChanged(int /*pos*/, int rem, int add){
     if(rem == 0 && add == 0){
         return;
     }
 
+    if(m_composing){
+        // Do not filter or re-highlight in the middle of an IME composition.
+        m_dirty = true;
+        return;
+    }
+
+    normalizeContents();
+}
+
+void TransmitTextEdit::normalizeContents(){
     QString text = toPlainText();
     if(text == m_lastText){
         return;
