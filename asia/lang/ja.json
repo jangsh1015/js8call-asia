@@ -317,5 +317,6 @@
   "Translation service is not reachable": "翻訳サービスに接続できません",
   "No text to translate": "翻訳するテキストがありません",
   "Translated to English": "英語に翻訳しました",
-  "JS8Call Asia": "JS8Call Asia"
+  "JS8Call Asia": "JS8Call Asia",
+  "Translate to English before sending (Asia menu or Ctrl+T)": "送信前に英語へ翻訳してください（Asia メニューまたは Ctrl+T）"
 }

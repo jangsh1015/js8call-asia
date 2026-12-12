@@ -11218,28 +11218,28 @@ void MainWindow::asiaTranslateInput (bool send_after)
     auto text = ui->extFreeTextMsgEdit->toPlainText ();
     if (text.trimmed ().isEmpty ())
     {
-        statusBar ()->showMessage (tr ("No text to translate"), 5000);
+        statusBar ()->showMessage (AsiaI18n::instance ()->translated (tr ("No text to translate")), 5000);
         return;
     }
 
     if (!AsiaTranslate::needsTranslation (text))
     {
-        statusBar ()->showMessage (tr ("Translated to English"), 3000);
+        statusBar ()->showMessage (AsiaI18n::instance ()->translated (tr ("Translated to English")), 3000);
         if (send_after) toggleTx (true);
         return;
     }
 
     m_asiaTranslating = true;
-    statusBar ()->showMessage (tr ("Translating..."));
+    statusBar ()->showMessage (AsiaI18n::instance ()->translated (tr ("Translating...")));
     AsiaTranslate::instance ()->translate (text, [this, send_after] (QString const & english, bool ok, QString const & note) {
             m_asiaTranslating = false;
             if (!ok)
             {
-                statusBar ()->showMessage (note.isEmpty () ? tr ("Translation service is not reachable") : note, 8000);
+                statusBar ()->showMessage (note.isEmpty () ? AsiaI18n::instance ()->translated (tr ("Translation service is not reachable")) : note, 8000);
                 return;
             }
             ui->extFreeTextMsgEdit->setPlainText (english);
-            statusBar ()->showMessage (tr ("Translated to English"), 4000);
+            statusBar ()->showMessage (AsiaI18n::instance ()->translated (tr ("Translated to English")), 4000);
             if (send_after) toggleTx (true);
         });
 }
@@ -11264,7 +11264,7 @@ bool MainWindow::asiaBeforeTransmit ()
         // building frames from them would throw away what was typed (or worse,
         // leave the encoder with nothing to consume). Keep the text and point
         // at the translation command instead.
-        statusBar ()->showMessage (tr ("Translate to English before sending (Asia menu or Ctrl+T)"), 8000);
+        statusBar ()->showMessage (AsiaI18n::instance ()->translated (tr ("Translate to English before sending (Asia menu or Ctrl+T)")), 8000);
         return true;
     }
 

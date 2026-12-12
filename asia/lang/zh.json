@@ -317,5 +317,6 @@
   "Translation service is not reachable": "无法连接翻译服务",
   "No text to translate": "没有可翻译的内容",
   "Translated to English": "已翻译成英语",
-  "JS8Call Asia": "JS8Call Asia"
+  "JS8Call Asia": "JS8Call Asia",
+  "Translate to English before sending (Asia menu or Ctrl+T)": "发送前请先翻译成英语（Asia 菜单或 Ctrl+T）"
 }

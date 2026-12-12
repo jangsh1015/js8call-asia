@@ -128,7 +128,15 @@ void AsiaI18n::loadDictionary ()
 
   auto document = QJsonDocument::fromJson (file.readAll ());
   if (!document.isObject ()) return;
-  auto table = document.object ().value (code ()).toObject ();
+  auto root = document.object ();
+  // A dictionary file may wrap its table under the language code, or be the
+  // flat map of English text to that language, which is how the shipped
+  // asia/lang/*.json files are written.
+  auto table = root.value (code ()).toObject ();
+  if (table.isEmpty ())
+    {
+      table = root;
+    }
   for (auto it = table.begin (); it != table.end (); ++it)
     {
       auto value = it.value ().toString ();
