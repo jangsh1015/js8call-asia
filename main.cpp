@@ -30,6 +30,7 @@
 #include "TraceFile.hpp"
 #include "MultiSettings.hpp"
 #include "mainwindow.h"
+#include "AsiaI18n.hpp"
 #include "commons.h"
 #include "Radio.hpp"
 #include "FrequencyList.hpp"
@@ -86,6 +87,10 @@ int main(int argc, char *argv[])
       // Override programs executable basename as application name.
       a.setApplicationName("JS8Call");
       a.setApplicationVersion (version());
+
+      // JS8Call Asia: pick the interface language (Korean, Japanese, Chinese or
+      // English) and translate widgets as they appear.
+      qApp->installEventFilter (AsiaI18n::instance ());
 
 #if QT_VERSION >= 0x050200
       QCommandLineParser parser;

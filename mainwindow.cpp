@@ -1,5 +1,14 @@
 //---------------------------------------------------------- MainWindow
 #include "mainwindow.h"
+#include "AsiaI18n.hpp"
+#include "AsiaTranslate.hpp"
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QFile>
+#include <QMenuBar>
+#include <QSignalBlocker>
+#include <QTextBrowser>
+#include <QVBoxLayout>
 #include <algorithm>
 #include <array>
 #include <bitset>
@@ -663,6 +672,8 @@ MainWindow::MainWindow(QString  const & program_info,
 
   displayDialFrequency();
   readSettings();            //Restore user's setup params
+
+  setupAsiaMenu();           // JS8Call Asia: language, translation, setup guide
 
   {
     std::lock_guard<std::mutex> lock(fftw_mutex);
@@ -5737,6 +5748,7 @@ void MainWindow::checkRepeat(){
 void MainWindow::on_startTxButton_toggled(bool checked)
 {
     if(checked){
+        if (asiaBeforeTransmit ()) { return; }
         startTx();
     } else {
         resetMessage();
@@ -11154,4 +11166,128 @@ QByteArray
 MainWindow::wisdomFileName() const
 {
   return QDir::toNativeSeparators(m_config.writeable_data_dir().absoluteFilePath("js8call_wisdom.dat")).toLocal8Bit();
+}
+
+//---------------------------------------------------------------------------
+// JS8Call Asia: interface language, message translation and setup guide
+//---------------------------------------------------------------------------
+
+void MainWindow::setupAsiaMenu()
+{
+    auto * menu = menuBar()->addMenu (QStringLiteral ("Asia"));
+
+    auto * translateAction = menu->addAction (tr ("Translate to English"));
+    translateAction->setShortcut (QKeySequence (Qt::CTRL | Qt::Key_T));
+    connect (translateAction, &QAction::triggered, this, [this] {
+            asiaTranslateInput (false);
+        });
+
+    auto * autoAction = menu->addAction (tr ("Auto-translate before sending"));
+    autoAction->setCheckable (true);
+    autoAction->setChecked (m_asiaAutoTranslate);
+    connect (autoAction, &QAction::toggled, this, [this] (bool on) {
+            m_asiaAutoTranslate = on;
+        });
+
+    auto * languageMenu = menu->addMenu (tr ("Languages"));
+    auto * group = new QActionGroup {this};
+    group->setExclusive (true);
+    auto current = AsiaI18n::instance ()->language ();
+    for (int i = 0; i < AsiaI18n::LanguageCount; ++i)
+    {
+        auto * action = languageMenu->addAction (AsiaI18n::languageName (i));
+        action->setCheckable (true);
+        action->setChecked (i == current);
+        action->setData (i);
+        group->addAction (action);
+        connect (action, &QAction::triggered, this, [this, i] {
+                AsiaI18n::instance ()->setLanguage (i);
+                statusBar ()->showMessage (AsiaI18n::languageName (i), 4000);
+            });
+    }
+
+    menu->addSeparator ();
+    auto * guideAction = menu->addAction (tr ("Setup guide (radio, audio, 40 m)"));
+    connect (guideAction, &QAction::triggered, this, &MainWindow::asiaShowSetupGuide);
+
+    AsiaI18n::instance ()->translateTree (menu);
+}
+
+void MainWindow::asiaTranslateInput (bool send_after)
+{
+    auto text = ui->extFreeTextMsgEdit->toPlainText ();
+    if (text.trimmed ().isEmpty ())
+    {
+        statusBar ()->showMessage (tr ("No text to translate"), 5000);
+        return;
+    }
+
+    if (!AsiaTranslate::needsTranslation (text))
+    {
+        statusBar ()->showMessage (tr ("Translated to English"), 3000);
+        if (send_after) toggleTx (true);
+        return;
+    }
+
+    m_asiaTranslating = true;
+    statusBar ()->showMessage (tr ("Translating..."));
+    AsiaTranslate::instance ()->translate (text, [this, send_after] (QString const & english, bool ok, QString const & note) {
+            m_asiaTranslating = false;
+            if (!ok)
+            {
+                statusBar ()->showMessage (note.isEmpty () ? tr ("Translation service is not reachable") : note, 8000);
+                return;
+            }
+            ui->extFreeTextMsgEdit->setPlainText (english);
+            statusBar ()->showMessage (tr ("Translated to English"), 4000);
+            if (send_after) toggleTx (true);
+        });
+}
+
+bool MainWindow::asiaBeforeTransmit ()
+{
+    if (!m_asiaAutoTranslate || m_asiaTranslating) return false;
+
+    auto text = ui->extFreeTextMsgEdit->toPlainText ();
+    if (!AsiaTranslate::needsTranslation (text)) return false;
+
+    // Cancel the transmit button silently; it is pressed again once the
+    // English text is in place.
+    {
+        QSignalBlocker blocker {ui->startTxButton};
+        ui->startTxButton->setChecked (false);
+    }
+    asiaTranslateInput (true);
+    return true;
+}
+
+void MainWindow::asiaShowSetupGuide ()
+{
+    auto code = AsiaI18n::instance ()->code ();
+    QString name = QStringLiteral (":/doc/setup_%1.html").arg (code);
+
+    QFile file {name};
+    if (!file.open (QIODevice::ReadOnly))
+    {
+        file.setFileName (QStringLiteral (":/doc/setup_en.html"));
+        if (!file.open (QIODevice::ReadOnly)) return;
+    }
+    auto html = QString::fromUtf8 (file.readAll ());
+
+    QDialog dialog {this};
+    dialog.setWindowTitle (QStringLiteral ("JS8Call Asia - ") + tr ("Setup guide (radio, audio, 40 m)"));
+    auto * layout = new QVBoxLayout {&dialog};
+
+    auto * browser = new QTextBrowser {&dialog};
+    browser->setOpenExternalLinks (true);
+    browser->setHtml (html);
+    layout->addWidget (browser);
+
+    auto * buttons = new QDialogButtonBox {QDialogButtonBox::Close, &dialog};
+    connect (buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    connect (buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    layout->addWidget (buttons);
+
+    dialog.resize (940, 760);
+    dialog.exec ();
 }

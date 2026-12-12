@@ -383,11 +383,21 @@ private:
                              QItemSelection const &);
   void setupJS8();
 
+  // JS8Call Asia: interface language menu, translation of outgoing text and
+  // the localised setup guide.
+  void setupAsiaMenu();
+  void asiaTranslateInput(bool send_after);
+  bool asiaBeforeTransmit();
+  void asiaShowSetupGuide();
+
   int freq() const { return m_freq; }
 
   void setFreq(int);
 
   QString m_nextFreeTextMsg;
+
+  bool m_asiaAutoTranslate {false};
+  bool m_asiaTranslating {false};
 
   NetworkAccessManager m_network_manager;
   bool m_valid;

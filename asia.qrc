@@ -1,0 +1,12 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <qresource prefix="/">
+    <file>asia/lang/ko.json</file>
+    <file>asia/lang/ja.json</file>
+    <file>asia/lang/zh.json</file>
+    <file>doc/setup_ko.html</file>
+    <file>doc/setup_ja.html</file>
+    <file>doc/setup_zh.html</file>
+    <file>doc/setup_en.html</file>
+  </qresource>
+</RCC>

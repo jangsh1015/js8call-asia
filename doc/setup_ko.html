@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>JS8Call Asia 설정 안내서</title>
+<style>
+ body { font-family: "Malgun Gothic", "맑은 고딕", sans-serif; font-size: 11pt; line-height: 1.6; color: #202020; }
+ h1 { font-size: 17pt; border-bottom: 2px solid #2a6ebb; padding-bottom: 6px; }
+ h2 { font-size: 13pt; color: #1f4e79; margin-top: 26px; }
+ h3 { font-size: 11.5pt; color: #333; margin-top: 18px; }
+ code { background: #f2f4f7; padding: 1px 4px; border-radius: 3px; font-family: Consolas, monospace; }
+ table { border-collapse: collapse; margin: 10px 0; }
+ th, td { border: 1px solid #ccd3db; padding: 6px 10px; font-size: 10.5pt; text-align: left; }
+ th { background: #eef3f9; }
+ .note { background: #fff8e1; border-left: 4px solid #e0a800; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+
+<h1>JS8Call Asia 설정 안내서</h1>
+<p>JS8Call Asia는 한국·일본·중국 운용자를 위해 만든 Windows용 JS8Call 빌드입니다. 화면 언어를 한국어·일본어·중국어·영어 중에서 고를 수 있고, 내 언어로 쓴 메시지를 영어로 번역해 송신할 수 있습니다. 프로그램 자체는 원래의 JS8Call과 똑같이 동작하므로, 무전기와 오디오만 제대로 맞추면 바로 교신할 수 있습니다.</p>
+
+<h2>0. 설치</h2>
+<ol>
+ <li><code>JS8Call-Asia-Setup.exe</code>를 실행합니다. 설치 첫 화면에서 언어(한국어·日本語·中文·English)를 고를 수 있습니다.</li>
+ <li>설치가 끝나면 <strong>JS8Call Asia</strong>가 시작 메뉴에 생깁니다. 바탕화면 아이콘은 만들지 않으므로 필요하면 직접 만드세요.</li>
+ <li>처음 실행하면 <strong>Settings</strong> 창이 열리거나, 상단 메뉴 <strong>파일 → 설정</strong>에서 열 수 있습니다.</li>
+</ol>
+
+<h2>1. 무전기 연결 (CAT)</h2>
+<p>무전기 주파수를 프로그램에서 바꾸려면 CAT 제어를 켜야 합니다. 무전기에서 메뉴의 <strong>USB 통신 속도</strong>를 확인한 뒤 같은 값을 프로그램에 넣습니다.</p>
+<h3>설정 위치</h3>
+<p><strong>파일 → 설정 → 무전기(Rig)</strong> 탭</p>
+<table>
+ <tr><th>항목</th><th>값</th></tr>
+ <tr><td>무전기</td><td>사용하는 기종. 예: <code>Icom IC-705</code>, <code>Icom IC-7300</code>, <code>Yaesu FT-891</code>, <code>Kenwood TS-590</code></td></tr>
+ <tr><td>CAT 포트</td><td>장치 관리자에 보이는 COM 번호(예: <code>COM3</code>). USB 케이블을 꽂으면 생기는 포트입니다.</td></tr>
+ <tr><td>보 레이트</td><td>무전기 메뉴의 USB 보레이트와 같게. Icom 기본은 <code>115200</code>, Yaesu는 <code>38400</code>이 흔합니다.</td></tr>
+ <tr><td>데이터 비트 / 정지 비트</td><td><code>8 / 1</code> (거의 모든 기종)</td></tr>
+ <tr><td>PTT 방식</td><td><code>CAT</code> 또는 <code>VOX</code>. USB 오디오 케이블 하나로 PTT까지 되면 <code>CAT</code>을 권합니다.</td></tr>
+</table>
+<div class="note">포트 번호가 안 보이면 무전기 USB 드라이버(Icom은 <em>Silicon Labs CP210x</em>, Yaesu는 <em>FTDI</em>)를 먼저 설치하세요. <strong>CAT 시험</strong> 버튼으로 주파수가 따라 움직이면 성공입니다.</div>
+
+<h2>2. USB 오디오 (송수신 장치)</h2>
+<p>무전기의 USB 오디오 코덱을 프로그램의 입력·출력으로 지정해야 소리가 오갑니다.</p>
+<p><strong>파일 → 설정 → 오디오(Audio)</strong> 탭</p>
+<table>
+ <tr><th>항목</th><th>고를 장치</th></tr>
+ <tr><td>입력(Input)</td><td>무전기의 USB Audio CODEC (예: <code>USB Audio CODEC</code>, <code>IC-705 (USB Audio)</code>)</td></tr>
+ <tr><td>출력(Output)</td><td>같은 USB Audio CODEC</td></tr>
+ <tr><td>알림(Notification)</td><td>PC 스피커 (무전기 코덱으로 두면 알림음이 전파에 나갑니다)</td></tr>
+ <tr><td>모노</td><td>체크 (스테레오 채널이 하나만 있을 때)</td></tr>
+</table>
+<h3>레벨 맞추기</h3>
+<ul>
+ <li>무전기 USB 출력(모뎀 입력) 볼륨은 <strong>수신 신호가 워터폴에 또렷하게 보이되, 입력 미터가 60~70 dB</strong> 근처가 되게 맞춥니다.</li>
+ <li>송신은 무전기의 <strong>ALC가 거의 움직이지 않을 만큼</strong> 낮게 잡습니다. 보통 PC 출력 30~50%에서 맞습니다. ALC가 크게 움직이면 신호가 찌그러져 디코드가 안 됩니다.</li>
+ <li>무전기 메뉴의 <strong>USB 모뎀</strong> 항목은 <code>USB</code>(상측파)으로, 데이터 모드는 <code>USB-D</code>가 있으면 그것을 씁니다.</li>
+</ul>
+
+<h2>3. 40m 주파수와 하트비트</h2>
+<p>아시아 지역 40m JS8 활동은 <strong>7.078 MHz</strong>를 중심으로 이뤄집니다. 프로그램의 주파수 버튼을 누르거나 <strong>제어 → 주파수 설정</strong>에서 직접 입력하세요.</p>
+<table>
+ <tr><th>항목</th><th>값</th></tr>
+ <tr><td>다이얼 주파수</td><td><code>7.078 MHz</code> (USB, 데이터 모드)</td></tr>
+ <tr><td>오프셋</td><td>1500 Hz 근처에서 시작. 하트비트는 <strong>500~1000 Hz</strong> 구역을 씁니다.</td></tr>
+ <tr><td>모드</td><td>JS8 Normal (15초, 50 Hz)</td></tr>
+ <tr><td>하트비트</td><td><strong>제어 → Enable Heartbeat Networking</strong>을 켜고 간격을 15~30분으로 둡니다.</td></tr>
+</table>
+<p>하트비트는 내가 지금 수신 중이라는 것을 주변에 알리는 신호입니다. 이 신호가 쌓이면 40m에 누가 있는지 지도에서 보입니다.</p>
+<div class="note">밤에는 40m가 멀리 열리고 낮에는 가까운 거리만 됩니다. 7.078 MHz가 조용하면 <strong>7.077~7.080 MHz</strong> 사이를 조금씩 옮겨 보세요.</div>
+
+<h2>4. 리포팅 (PSKReporter)</h2>
+<p>내 신호가 어디까지 도달했는지 보려면 리포팅을 켭니다.</p>
+<p><strong>파일 → 설정 → 리포팅(Reporting)</strong> 탭에서 <strong>Enable spotting to reporting networks</strong>를 체크합니다. 기본값으로 <code>PSKReporter</code>와 <code>JS8NET</code>이 들어 있습니다.</p>
+<p>확인은 <a href="https://pskreporter.info/pskmap.html">pskreporter.info</a>에서 내 콜사인을 검색하면 됩니다. 5~15분 안에 나타납니다.</p>
+
+<h2>5. 언어와 번역</h2>
+<ul>
+ <li><strong>언어 바꾸기</strong>: 상단 <strong>Asia → 언어</strong>에서 한국어·日本語·中文·English를 고릅니다. 선택은 저장되어 다음 실행에도 유지됩니다.</li>
+ <li><strong>번역 송신</strong>: 송신 입력창에 한국어로 쓰고 <strong>Asia → 영어로 번역</strong>을 누르면 영어 문장으로 바뀝니다. 확인한 뒤 <strong>송신</strong>을 누르세요.</li>
+ <li><strong>자동 번역</strong>: <strong>Asia → 송신 전 자동 번역</strong>을 켜 두면, 한글·일본어·중국어가 들어 있을 때 송신 직전에 자동으로 영어로 바꿔 보냅니다.</li>
+</ul>
+<div class="note">번역은 인터넷 번역 서비스를 씁니다. 인터넷이 없거나 서비스에 닿지 않으면 번역하지 않고 원문을 그대로 둡니다. JS8Call은 영어(7비트) 문자만 보낼 수 있으므로, 번역이 안 된 상태로 송신하면 한글은 전파로 나가지 않습니다.</div>
+
+<h2>6. 안 되면 확인할 것</h2>
+<ul>
+ <li><strong>디코드가 하나도 안 될 때</strong>: 입력 장치가 무전기 코덱인지, 무전기 볼륨이 충분한지, 모드가 USB-D인지 확인합니다. PC 시계가 1초 이상 틀리면 JS8은 거의 안 됩니다. Windows <strong>시간 자동 동기화</strong>를 켜 두세요.</li>
+ <li><strong>송신은 되는데 상대가 못 받을 때</strong>: ALC가 움직이면 출력을 낮추고, PTT가 프레임 중간에 끊기면 <strong>설정 → 동작</strong>의 <em>Hold PTT between frames</em>를 켭니다.</li>
+ <li><strong>CAT가 안 될 때</strong>: 포트를 다른 프로그램(로깅 프로그램·리그 제어 프로그램)이 잡고 있지 않은지 확인합니다.</li>
+ <li><strong>설정 초기화</strong>: <code>%LOCALAPPDATA%\JS8Call</code> 폴더의 ini 파일을 지우면 처음 상태로 돌아갑니다.</li>
+</ul>
+
+<p style="margin-top:30px;color:#666;font-size:9.5pt">JS8Call Asia는 JS8Call 2.3.2(GPLv3, 원저자 Joe Taylor K1JT · Jordan Sherer KN4CRD)를 기반으로 만든 빌드입니다. 소스와 설치 파일: <a href="https://github.com/jangsh1015/js8call-asia">github.com/jangsh1015/js8call-asia</a></p>
+</body>
+</html>

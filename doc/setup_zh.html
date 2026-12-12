@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>JS8Call Asia 设置指南</title>
+<style>
+ body { font-family: "Microsoft YaHei", "微软雅黑", sans-serif; font-size: 11pt; line-height: 1.7; color: #202020; }
+ h1 { font-size: 17pt; border-bottom: 2px solid #2a6ebb; padding-bottom: 6px; }
+ h2 { font-size: 13pt; color: #1f4e79; margin-top: 26px; }
+ h3 { font-size: 11.5pt; color: #333; margin-top: 18px; }
+ code { background: #f2f4f7; padding: 1px 4px; border-radius: 3px; font-family: Consolas, monospace; }
+ table { border-collapse: collapse; margin: 10px 0; }
+ th, td { border: 1px solid #ccd3db; padding: 6px 10px; font-size: 10.5pt; text-align: left; }
+ th { background: #eef3f9; }
+ .note { background: #fff8e1; border-left: 4px solid #e0a800; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+
+<h1>JS8Call Asia 设置指南</h1>
+<p>JS8Call Asia 是为韩国、日本、中国操作员准备的 Windows 版 JS8Call 构建。界面语言可在韩语、日语、中文、英语之间切换，还可以把用母语写的消息翻译成英语后发射。程序本身与原版 JS8Call 完全一致，只要把电台和音频设置好，就能立即通联。</p>
+
+<h2>0. 安装</h2>
+<ol>
+ <li>运行 <code>JS8Call-Asia-Setup.exe</code>。第一个界面即可选择安装语言(한국어・日本語・中文・English)。</li>
+ <li>安装完成后，开始菜单中出现 <strong>JS8Call Asia</strong>。不会创建桌面图标，需要时自行创建。</li>
+ <li>首次启动会打开 <strong>Settings</strong>，之后可从菜单 <strong>文件 → 设置</strong> 打开。</li>
+</ol>
+
+<h2>1. 连接电台(CAT)</h2>
+<p>若要从软件改变电台频率，需要启用 CAT 控制。先在电台菜单中确认 USB 通信速率，再把相同的值填入程序。</p>
+<p><strong>文件 → 设置 → 电台(Rig)</strong></p>
+<table>
+ <tr><th>项目</th><th>取值</th></tr>
+ <tr><td>电台</td><td>所用的机型。例如 <code>Icom IC-705</code>、<code>Icom IC-7300</code>、<code>Yaesu FT-891</code>、<code>Kenwood TS-590</code></td></tr>
+ <tr><td>CAT 端口</td><td>设备管理器中看到的 COM 号(如 <code>COM3</code>)。插上 USB 线后出现。</td></tr>
+ <tr><td>波特率</td><td>与电台菜单中的 USB 速率一致。Icom 常为 <code>115200</code>，Yaesu 常为 <code>38400</code>。</td></tr>
+ <tr><td>数据位 / 停止位</td><td><code>8 / 1</code>(几乎所有机型)</td></tr>
+ <tr><td>PTT 方式</td><td><code>CAT</code> 或 <code>VOX</code>。若一根 USB 音频线即可完成 PTT，建议用 <code>CAT</code>。</td></tr>
+</table>
+<div class="note">看不到端口时，请先安装电台的 USB 驱动(Icom 为 <em>Silicon Labs CP210x</em>，Yaesu 为 <em>FTDI</em>)。点击 <strong>CAT 测试</strong>，若频率随之变化即成功。</div>
+
+<h2>2. USB 音频(收发设备)</h2>
+<p>把电台的 USB 音频 CODEC 指定为程序的输入与输出。</p>
+<p><strong>文件 → 设置 → 音频(Audio)</strong></p>
+<table>
+ <tr><th>项目</th><th>选择</th></tr>
+ <tr><td>输入(Input)</td><td>电台的 USB Audio CODEC(如 <code>USB Audio CODEC</code>、<code>IC-705 (USB Audio)</code>)</td></tr>
+ <tr><td>输出(Output)</td><td>同一个 USB Audio CODEC</td></tr>
+ <tr><td>通知(Notification)</td><td>电脑扬声器(若选电台，提示音会发射出去)</td></tr>
+ <tr><td>单声道</td><td>勾选(只有单侧声道时)</td></tr>
+</table>
+<h3>电平调整</h3>
+<ul>
+ <li>接收：瀑布图上信号清晰，输入电平约为 <strong>60〜70 dB</strong>，用电台的 USB 输出音量调整。</li>
+ <li>发射：调到 <strong>ALC 几乎不动</strong>的程度，一般电脑输出 30〜50% 即可。ALC 大幅摆动会使信号失真而无法解码。</li>
+ <li>电台的 USB 模式设为 <code>USB</code>(上边带)，若有数据模式则用 <code>USB-D</code>。</li>
+</ul>
+
+<h2>3. 40m 频率与心跳</h2>
+<p>亚洲 40m 的 JS8 活动以 <strong>7.078 MHz</strong> 为中心。按频率按钮，或在 <strong>控制 → 设置频率</strong> 中直接输入。</p>
+<table>
+ <tr><th>项目</th><th>取值</th></tr>
+ <tr><td>刻度频率</td><td><code>7.078 MHz</code>(USB、数据模式)</td></tr>
+ <tr><td>偏移</td><td>从 1500 Hz 附近开始。心跳使用 <strong>500〜1000 Hz</strong> 区域。</td></tr>
+ <tr><td>模式</td><td>JS8 Normal(15 秒、50 Hz)</td></tr>
+ <tr><td>心跳</td><td>打开 <strong>控制 → Enable Heartbeat Networking</strong>，间隔设为 15〜30 分钟。</td></tr>
+</table>
+<p>心跳是告诉周围“我在这里接收”的信号。积累起来后，就能在地图上看到 40m 上有谁。</p>
+<div class="note">夜间 40m 传得远，白天以近距离为主。若 7.078 MHz 安静，可在 <strong>7.077〜7.080 MHz</strong> 之间逐点移动试试。</div>
+
+<h2>4. 上报(PSKReporter)</h2>
+<p>想了解自己的信号到达哪里，请启用了上报。</p>
+<p>在 <strong>文件 → 设置 → 上报(Reporting)</strong> 中勾选 <strong>Enable spotting to reporting networks</strong>。默认包含 <code>PSKReporter</code> 与 <code>JS8NET</code>。</p>
+<p>在 <a href="https://pskreporter.info/pskmap.html">pskreporter.info</a> 搜索自己的呼号，通常 5〜15 分钟后出现。</p>
+
+<h2>5. 语言与翻译</h2>
+<ul>
+ <li><strong>切换语言</strong>：菜单 <strong>Asia → 语言</strong> 中选择 한국어・日本語・中文・English。选择会被保存，下次启动仍然有效。</li>
+ <li><strong>翻译后发射</strong>：在发射栏用中文书写，点击 <strong>Asia → 翻译成英语</strong> 即变为英文，确认后按 <strong>发射</strong>。</li>
+ <li><strong>自动翻译</strong>：打开 <strong>Asia → 发送前自动翻译</strong>，当内容含中文、日文或韩文时，发射前会自动替换为英文。</li>
+</ul>
+<div class="note">翻译使用互联网翻译服务。无法连接时不会翻译，保留原文。JS8Call 只能发送英文(7 位)字符，若未翻译就发射，中文不会进入电波。</div>
+
+<h2>6. 出问题时的检查</h2>
+<ul>
+ <li><strong>完全无法解码</strong>：确认输入设备是电台声卡、电台音量足够、模式为 USB-D。电脑时钟误差超过 1 秒时 JS8 几乎无法工作，请开启 Windows 自动对时。</li>
+ <li><strong>能发射但对方收不到</strong>：ALC 摆动则降低输出；若 PTT 在帧中间断开，请在 <strong>设置 → 行为</strong> 中勾选 <em>Hold PTT between frames</em>。</li>
+ <li><strong>CAT 不动</strong>：检查是否有其他软件(日志、电台控制)占用了该端口。</li>
+ <li><strong>恢复默认设置</strong>：删除 <code>%LOCALAPPDATA%\JS8Call</code> 中的 ini 文件即可。</li>
+</ul>
+
+<p style="margin-top:30px;color:#666;font-size:9.5pt">JS8Call Asia 基于 JS8Call 2.3.2(GPLv3，原作者 Joe Taylor K1JT、Jordan Sherer KN4CRD)构建。源码与安装文件：<a href="https://github.com/jangsh1015/js8call-asia">github.com/jangsh1015/js8call-asia</a></p>
+</body>
+</html>

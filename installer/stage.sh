@@ -4,6 +4,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+MINGW_PREFIX="${MINGW_PREFIX:-/ucrt64}"
 APP="dist/app"
 EXE="build/js8call.exe"
 
@@ -17,7 +18,7 @@ mkdir -p "$APP"
 
 cp "$EXE" "$APP/"
 
-# Localized startup / setup guides and license files
+# Localised setup guides, license
 if [ -d doc ]; then
   cp -r doc "$APP/doc"
 fi
@@ -39,7 +40,7 @@ windeployqt \
 copy_missing_deps () {
   local f dep base
   while IFS= read -r f; do
-    ldd "$f" 2>/dev/null | awk '/=> \/mingw64\/bin\// {print $3}' | while IFS= read -r dep; do
+    ldd "$f" 2>/dev/null | awk -v p="$MINGW_PREFIX/bin/" '/=> \/ucrt64\/bin\/|=> \/mingw64\/bin\// {print $3}' | while IFS= read -r dep; do
       base=$(basename "$dep")
       if [ ! -f "$APP/$base" ]; then
         cp -v "$dep" "$APP/"
@@ -52,10 +53,10 @@ for _ in 1 2 3 4; do
   copy_missing_deps
 done
 
-# Hamlib's rigctl/rigctld are used for "rigctl" style rig control and diagnostics
+# Hamlib's rigctl/rigctld are useful for diagnostics and "rigctl" style control
 for tool in rigctl rigctld; do
-  if [ -f "/mingw64/bin/$tool.exe" ]; then
-    cp "/mingw64/bin/$tool.exe" "$APP/${tool}-local.exe"
+  if [ -f "$MINGW_PREFIX/bin/$tool.exe" ]; then
+    cp "$MINGW_PREFIX/bin/$tool.exe" "$APP/${tool}-local.exe"
   fi
 done
 

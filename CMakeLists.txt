@@ -150,6 +150,8 @@ set (WSJT_QT_CONF_DESTINATION ${QT_CONF_DESTINATION} CACHE PATH "Path for the qt
 # Project sources
 #
 set (wsjt_qt_CXXSRCS
+  AsiaI18n.cpp
+  AsiaTranslate.cpp
   qt_helpers.cpp
   MessageBox.cpp
   MetaDataRegistry.cpp
@@ -635,6 +637,7 @@ add_executable (js8call MACOSX_BUNDLE
   ${WSJTX_ICON_FILE}
   ${wsjtx_RESOURCES_RCC}
   images.qrc
+  asia.qrc
   )
 
 if (WSJT_CREATE_WINMAIN)

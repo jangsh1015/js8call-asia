@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>JS8Call Asia 設定ガイド</title>
+<style>
+ body { font-family: "Yu Gothic UI", "Meiryo", sans-serif; font-size: 11pt; line-height: 1.6; color: #202020; }
+ h1 { font-size: 17pt; border-bottom: 2px solid #2a6ebb; padding-bottom: 6px; }
+ h2 { font-size: 13pt; color: #1f4e79; margin-top: 26px; }
+ h3 { font-size: 11.5pt; color: #333; margin-top: 18px; }
+ code { background: #f2f4f7; padding: 1px 4px; border-radius: 3px; font-family: Consolas, monospace; }
+ table { border-collapse: collapse; margin: 10px 0; }
+ th, td { border: 1px solid #ccd3db; padding: 6px 10px; font-size: 10.5pt; text-align: left; }
+ th { background: #eef3f9; }
+ .note { background: #fff8e1; border-left: 4px solid #e0a800; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+
+<h1>JS8Call Asia 設定ガイド</h1>
+<p>JS8Call Asia は、韓国・日本・中国の運用者のために用意された Windows 版 JS8Call ビルドです。画面の言語を韓国語・日本語・中国語・英語から選べ、自分の言葉で書いたメッセージを英語に翻訳して送信できます。動作は元の JS8Call と同じですので、無線機とオーディオを合わせればすぐに交信できます。</p>
+
+<h2>0. インストール</h2>
+<ol>
+ <li><code>JS8Call-Asia-Setup.exe</code> を実行します。最初の画面で言語(한국어・日本語・中文・English)を選べます。</li>
+ <li>インストールするとスタートメニューに <strong>JS8Call Asia</strong> が登録されます。デスクトップのアイコンは作りません。</li>
+ <li>初回起動時に <strong>Settings</strong> が開きます。以後はメニューの <strong>ファイル → 設定</strong> から開けます。</li>
+</ol>
+
+<h2>1. 無線機の接続 (CAT)</h2>
+<p>無線機の周波数をソフトから変えるには CAT 制御を有効にします。無線機のメニューで USB の通信速度を確認し、同じ値を設定してください。</p>
+<p><strong>ファイル → 設定 → 無線機(Rig)</strong></p>
+<table>
+ <tr><th>項目</th><th>値</th></tr>
+ <tr><td>無線機</td><td>使用する機種。例: <code>Icom IC-705</code>、<code>Icom IC-7300</code>、<code>Yaesu FT-891</code>、<code>Kenwood TS-590</code></td></tr>
+ <tr><td>CAT ポート</td><td>デバイスマネージャーに見える COM 番号(例 <code>COM3</code>)。USB ケーブルを挿すと現れます。</td></tr>
+ <tr><td>ボーレート</td><td>無線機の USB 速度と同じに。Icom は <code>115200</code>、Yaesu は <code>38400</code> が多い設定です。</td></tr>
+ <tr><td>データビット / ストップビット</td><td><code>8 / 1</code>(ほとんどの機種)</td></tr>
+ <tr><td>PTT 方式</td><td><code>CAT</code> または <code>VOX</code>。USB オーディオ 1 本で PTT まで通るなら <code>CAT</code> を推奨します。</td></tr>
+</table>
+<div class="note">ポートが見えないときは無線機の USB ドライバ(Icom は <em>Silicon Labs CP210x</em>、Yaesu は <em>FTDI</em>)を先にインストールしてください。<strong>CAT テスト</strong> ボタンで周波数が動けば成功です。</div>
+
+<h2>2. USB オーディオ(送受信デバイス)</h2>
+<p>無線機の USB オーディオ CODEC を入力・出力に指定します。</p>
+<p><strong>ファイル → 設定 → オーディオ(Audio)</strong></p>
+<table>
+ <tr><th>項目</th><th>選ぶデバイス</th></tr>
+ <tr><td>入力(Input)</td><td>無線機の USB Audio CODEC(例 <code>USB Audio CODEC</code>、<code>IC-705 (USB Audio)</code>)</td></tr>
+ <tr><td>出力(Output)</td><td>同じ USB Audio CODEC</td></tr>
+ <tr><td>通知(Notification)</td><td>PC のスピーカー(無線機側にすると通知音が電波に乗ります)</td></tr>
+ <tr><td>モノラル</td><td>チェック(ステレオの片側しかない場合)</td></tr>
+</table>
+<h3>レベルの調整</h3>
+<ul>
+ <li>受信: ウォーターフォールに信号がはっきり見え、入力メーターが <strong>60〜70 dB</strong> 付近になるように無線機の USB 出力を調整します。</li>
+ <li>送信: <strong>ALC がほとんど動かない</strong>程度に低く設定します。PC 側の出力 30〜50% が目安です。ALC が大きく動くと信号が歪み、デコードされません。</li>
+ <li>無線機の USB モードは <code>USB</code>(上側波帯)、データモードがあれば <code>USB-D</code> を使います。</li>
+</ul>
+
+<h2>3. 40m の周波数とハートビート</h2>
+<p>アジアの 40m JS8 は <strong>7.078 MHz</strong> を中心に運用されています。周波数ボタンを押すか、<strong>制御 → 周波数を設定</strong> で入力します。</p>
+<table>
+ <tr><th>項目</th><th>値</th></tr>
+ <tr><td>ダイヤル周波数</td><td><code>7.078 MHz</code>(USB・データモード)</td></tr>
+ <tr><td>オフセット</td><td>1500 Hz 付近から開始。ハートビートは <strong>500〜1000 Hz</strong> の領域を使います。</td></tr>
+ <tr><td>モード</td><td>JS8 Normal(15 秒、50 Hz)</td></tr>
+ <tr><td>ハートビート</td><td><strong>制御 → Enable Heartbeat Networking</strong> をオンにし、間隔を 15〜30 分にします。</td></tr>
+</table>
+<p>ハートビートは「今こちらで受信しています」と周囲に知らせる信号です。これが集まると 40m に誰がいるか地図で分かります。</p>
+<div class="note">夜は 40m が遠方まで開き、昼は近距離中心になります。7.078 MHz が静かなときは <strong>7.077〜7.080 MHz</strong> の間を少しずつ動かしてみてください。</div>
+
+<h2>4. レポート (PSKReporter)</h2>
+<p>自分の信号がどこまで届いているかを見るにはレポートを有効にします。</p>
+<p><strong>ファイル → 設定 → レポート(Reporting)</strong> で <strong>Enable spotting to reporting networks</strong> をチェックします。既定で <code>PSKReporter</code> と <code>JS8NET</code> が入っています。</p>
+<p><a href="https://pskreporter.info/pskmap.html">pskreporter.info</a> で自分のコールサインを検索すると 5〜15 分で表示されます。</p>
+
+<h2>5. 言語と翻訳</h2>
+<ul>
+ <li><strong>言語の切り替え</strong>: メニューの <strong>Asia → 言語</strong> で 한국어・日本語・中文・English を選びます。選択は保存され、次回起動時も維持されます。</li>
+ <li><strong>翻訳して送信</strong>: 送信欄に日本語で書き、<strong>Asia → 英語に翻訳</strong> を押すと英語になります。確認してから <strong>送信</strong> を押してください。</li>
+ <li><strong>自動翻訳</strong>: <strong>Asia → 送信前に自動翻訳</strong> をオンにすると、日本語・韓国語・中国語が含まれるとき送信直前に自動で英語に置き換えます。</li>
+</ul>
+<div class="note">翻訳はインターネット上のサービスを利用します。接続できないときは翻訳せず原文をそのまま残します。JS8Call は英語(7 ビット)文字しか送れないため、翻訳されないまま送信しても日本語は電波に乗りません。</div>
+
+<h2>6. うまくいかないとき</h2>
+<ul>
+ <li><strong>デコードがまったくない</strong>: 入力デバイスが無線機側か、無線機の音量が足りるか、モードが USB-D かを確認します。PC の時計が 1 秒以上ずれると JS8 はほぼ通りません。Windows の時刻自動同期を有効にしてください。</li>
+ <li><strong>送信はするが相手に届かない</strong>: ALC が動くなら出力を下げ、フレームの途中で PTT が切れるなら <strong>設定 → 動作</strong> の <em>Hold PTT between frames</em> をオンにします。</li>
+ <li><strong>CAT が動かない</strong>: 他のソフト(ログソフト・リグ制御ソフト)がポートを掴んでいないか確認します。</li>
+ <li><strong>設定を初期化</strong>: <code>%LOCALAPPDATA%\JS8Call</code> の ini ファイルを削除すると初期状態に戻ります。</li>
+</ul>
+
+<p style="margin-top:30px;color:#666;font-size:9.5pt">JS8Call Asia は JS8Call 2.3.2(GPLv3、原作者 Joe Taylor K1JT・Jordan Sherer KN4CRD)を基にしたビルドです。ソースとインストーラー: <a href="https://github.com/jangsh1015/js8call-asia">github.com/jangsh1015/js8call-asia</a></p>
+</body>
+</html>

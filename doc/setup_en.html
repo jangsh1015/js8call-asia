@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JS8Call Asia setup guide</title>
+<style>
+ body { font-family: "Segoe UI", sans-serif; font-size: 11pt; line-height: 1.6; color: #202020; }
+ h1 { font-size: 17pt; border-bottom: 2px solid #2a6ebb; padding-bottom: 6px; }
+ h2 { font-size: 13pt; color: #1f4e79; margin-top: 26px; }
+ h3 { font-size: 11.5pt; color: #333; margin-top: 18px; }
+ code { background: #f2f4f7; padding: 1px 4px; border-radius: 3px; font-family: Consolas, monospace; }
+ table { border-collapse: collapse; margin: 10px 0; }
+ th, td { border: 1px solid #ccd3db; padding: 6px 10px; font-size: 10.5pt; text-align: left; }
+ th { background: #eef3f9; }
+ .note { background: #fff8e1; border-left: 4px solid #e0a800; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+
+<h1>JS8Call Asia setup guide</h1>
+<p>JS8Call Asia is a Windows build of JS8Call for operators in Korea, Japan and China. The interface can be switched between Korean, Japanese, Chinese and English, and a message written in your own language can be translated to English before it is transmitted. The program behaves exactly like JS8Call; once your radio and audio are set, you can call CQ.</p>
+
+<h2>0. Install</h2>
+<ol>
+ <li>Run <code>JS8Call-Asia-Setup.exe</code>. The first page lets you choose the setup language (한국어, 日本語, 中文, English).</li>
+ <li>When it finishes, <strong>JS8Call Asia</strong> appears in the Start menu. No desktop icon is created.</li>
+ <li>The <strong>Settings</strong> dialog opens on first start, and later from <strong>File → Settings</strong>.</li>
+</ol>
+
+<h2>1. Radio connection (CAT)</h2>
+<p>CAT control lets the program change your radio's frequency. Check the USB baud rate in the radio menu and enter the same value here.</p>
+<p><strong>File → Settings → Rig</strong></p>
+<table>
+ <tr><th>Item</th><th>Value</th></tr>
+ <tr><td>Rig</td><td>Your model, e.g. <code>Icom IC-705</code>, <code>Icom IC-7300</code>, <code>Yaesu FT-891</code>, <code>Kenwood TS-590</code></td></tr>
+ <tr><td>CAT port</td><td>The COM port Windows shows for the radio (e.g. <code>COM3</code>).</td></tr>
+ <tr><td>Baud rate</td><td>Same as the radio menu. Icom is usually <code>115200</code>, Yaesu <code>38400</code>.</td></tr>
+ <tr><td>Data / stop bits</td><td><code>8 / 1</code> for almost every radio.</td></tr>
+ <tr><td>PTT method</td><td><code>CAT</code> or <code>VOX</code>. Use <code>CAT</code> when one USB cable carries audio and PTT.</td></tr>
+</table>
+<div class="note">If no port appears, install the radio's USB driver first (Icom: <em>Silicon Labs CP210x</em>, Yaesu: <em>FTDI</em>). <strong>Test CAT</strong> should move the radio's frequency.</div>
+
+<h2>2. USB audio (transmit and receive devices)</h2>
+<p>Select the radio's USB audio CODEC as both input and output.</p>
+<p><strong>File → Settings → Audio</strong></p>
+<table>
+ <tr><th>Item</th><th>Choose</th></tr>
+ <tr><td>Input</td><td>The radio's USB Audio CODEC (e.g. <code>USB Audio CODEC</code>, <code>IC-705 (USB Audio)</code>)</td></tr>
+ <tr><td>Output</td><td>The same USB Audio CODEC</td></tr>
+ <tr><td>Notification</td><td>Your PC speakers, otherwise alerts go out on the air</td></tr>
+ <tr><td>Mono</td><td>Tick when only one channel carries audio</td></tr>
+</table>
+<h3>Levels</h3>
+<ul>
+ <li>Receive: the signal should be clear on the waterfall with the input meter around <strong>60-70 dB</strong>.</li>
+ <li>Transmit: keep it low enough that <strong>ALC barely moves</strong> - usually 30-50% of the PC output. Heavy ALC distorts the signal and it will not decode.</li>
+ <li>Set the radio to <code>USB</code> (upper sideband), or <code>USB-D</code> when a data mode exists.</li>
+</ul>
+
+<h2>3. 40 m frequency and heartbeat</h2>
+<p>JS8 activity in Asia centres on <strong>7.078 MHz</strong>. Use the frequency button or <strong>Control → Set Frequency</strong>.</p>
+<table>
+ <tr><th>Item</th><th>Value</th></tr>
+ <tr><td>Dial frequency</td><td><code>7.078 MHz</code> (USB, data mode)</td></tr>
+ <tr><td>Offset</td><td>Start near 1500 Hz; heartbeats use the <strong>500-1000 Hz</strong> part of the passband.</td></tr>
+ <tr><td>Mode</td><td>JS8 Normal (15 s, 50 Hz)</td></tr>
+ <tr><td>Heartbeat</td><td>Turn on <strong>Control → Enable Heartbeat Networking</strong>, interval 15-30 minutes.</td></tr>
+</table>
+<p>A heartbeat tells the neighbourhood that you are listening. When enough of them accumulate, the maps show who is on 40 m.</p>
+<div class="note">40 m opens to distance at night and stays local by day. If 7.078 MHz is quiet, step through <strong>7.077-7.080 MHz</strong>.</div>
+
+<h2>4. Reporting (PSKReporter)</h2>
+<p>To see where your signal reaches, enable reporting.</p>
+<p><strong>File → Settings → Reporting</strong>: tick <strong>Enable spotting to reporting networks</strong>. <code>PSKReporter</code> and <code>JS8NET</code> are pre-filled.</p>
+<p>Search your callsign on <a href="https://pskreporter.info/pskmap.html">pskreporter.info</a>; spots appear within 5-15 minutes.</p>
+
+<h2>5. Language and translation</h2>
+<ul>
+ <li><strong>Language</strong>: <strong>Asia → Languages</strong> switches between 한국어, 日本語, 中文 and English. The choice is saved for the next start.</li>
+ <li><strong>Translate and send</strong>: write in your language, press <strong>Asia → Translate to English</strong>, check the result and press <strong>Transmit</strong>.</li>
+ <li><strong>Automatic</strong>: with <strong>Asia → Auto-translate before sending</strong> on, any Korean, Japanese or Chinese text is translated just before transmission.</li>
+</ul>
+<div class="note">Translation uses an online service. Without an Internet connection nothing is translated and the original text stays as it is. JS8Call can only transmit English (7-bit) characters, so untranslated Korean, Japanese or Chinese text will not go out on the air.</div>
+
+<h2>6. When something does not work</h2>
+<ul>
+ <li><strong>No decodes at all</strong>: check that the input device is the radio CODEC, that the radio volume is up, and that the mode is USB-D. A PC clock off by more than a second stops JS8 working - keep Windows time sync on.</li>
+ <li><strong>Transmitting but nobody hears you</strong>: reduce the output if ALC moves; if PTT drops between frames, turn on <em>Hold PTT between frames</em> in <strong>Settings → Behavior</strong>.</li>
+ <li><strong>No CAT</strong>: another program (logger, rig controller) may hold the port.</li>
+ <li><strong>Reset settings</strong>: delete the ini file in <code>%LOCALAPPDATA%\JS8Call</code>.</li>
+</ul>
+
+<p style="margin-top:30px;color:#666;font-size:9.5pt">JS8Call Asia is built on JS8Call 2.3.2 (GPLv3, by Joe Taylor K1JT and Jordan Sherer KN4CRD). Source and installer: <a href="https://github.com/jangsh1015/js8call-asia">github.com/jangsh1015/js8call-asia</a></p>
+</body>
+</html>
