@@ -77,9 +77,11 @@ MAKENSIS="$MINGW_PREFIX/bin/makensis.exe"
 if [ ! -x "$MAKENSIS" ]; then
   MAKENSIS="$MINGW_PREFIX/bin/makensis"
 fi
+# keep MSYS2 from rewriting /D paths as unix paths
+export MSYS2_ARG_CONV_EXCL="*"
 "$MAKENSIS" -V2 \
-  "/DSTAGE=$(cygpath -w dist/app)" \
-  "/DOUTFILE=$(cygpath -w dist/JS8Call-Asia-Setup.exe)" \
+  "-DSTAGE=$(cygpath -w "$PWD/dist/app")" \
+  "-DOUTFILE=$(cygpath -w "$PWD/dist/JS8Call-Asia-Setup.exe")" \
   installer/js8call-asia.nsi
 ls -l dist/JS8Call-Asia-Setup.exe
 
