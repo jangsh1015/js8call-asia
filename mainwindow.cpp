@@ -11246,7 +11246,7 @@ void MainWindow::asiaTranslateInput (bool send_after)
 
 bool MainWindow::asiaBeforeTransmit ()
 {
-    if (!m_asiaAutoTranslate || m_asiaTranslating) return false;
+    if (m_asiaTranslating) return false;
 
     auto text = ui->extFreeTextMsgEdit->toPlainText ();
     if (!AsiaTranslate::needsTranslation (text)) return false;
@@ -11257,6 +11257,17 @@ bool MainWindow::asiaBeforeTransmit ()
         QSignalBlocker blocker {ui->startTxButton};
         ui->startTxButton->setChecked (false);
     }
+
+    if (!m_asiaAutoTranslate)
+    {
+        // Korean, Japanese and Chinese cannot be carried by a JS8 frame, and
+        // building frames from them would throw away what was typed (or worse,
+        // leave the encoder with nothing to consume). Keep the text and point
+        // at the translation command instead.
+        statusBar ()->showMessage (tr ("Translate to English before sending (Asia menu or Ctrl+T)"), 8000);
+        return true;
+    }
+
     asiaTranslateInput (true);
     return true;
 }

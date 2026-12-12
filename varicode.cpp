@@ -2011,6 +2011,10 @@ QList<QPair<QString, int>> Varicode::buildMessageFrames(QString const& mycall,
         while(line.size() > 0){
           QString frame;
 
+          // Remember where this pass started: every iteration must consume
+          // something, or the loop would spin on the same line forever.
+          auto const remaining = line.size();
+
           bool useBcn = false;
 #if ALLOW_SEND_COMPOUND
           bool useCmp = false;
@@ -2182,6 +2186,14 @@ QList<QPair<QString, int>> Varicode::buildMessageFrames(QString const& mycall,
               // use the standard data frame
               lineFrames.append({ frame, fastDataFrame ? Varicode::JS8CallData : Varicode::JS8Call });
               line = line.mid(m);
+          }
+
+          if(line.size() >= remaining){
+              // Nothing in the frame formats could carry what is left of the
+              // line (a character the JS8 alphabet has no code for). Stop
+              // rather than looping over it forever.
+              qDebug() << "cannot pack the rest of the line" << line;
+              break;
           }
         }
 
