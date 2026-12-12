@@ -43,10 +43,10 @@ if [ ! -f "$MINGW_PREFIX/lib/pkgconfig/hamlib.pc" ]; then
   tar -xzf /tmp/hamlib.tar.gz -C /tmp
   (
     cd "/tmp/hamlib-${HAMLIB_VERSION}"
-    CFLAGS="-O2 -std=gnu17" \
+    CFLAGS="-O2 -std=gnu17 -include assert.h -Wno-error=implicit-function-declaration" \
     ./configure \
       --prefix="$MINGW_PREFIX" \
-      --disable-doc \
+      --disable-static \
       --without-cxx-binding \
       --without-python-binding \
       --without-tcl-binding \
