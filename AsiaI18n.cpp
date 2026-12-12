@@ -152,7 +152,8 @@ void AsiaI18n::installQtTranslator ()
 
   auto directory = QLibraryInfo::path (QLibraryInfo::TranslationsPath);
   QStringList candidates;
-  candidates << QStringLiteral ("qtbase_") + code ();
+  candidates << QStringLiteral ("qtbase_") + code ()
+             << QStringLiteral ("qt_") + code ();
   if (language_ == Chinese)
     {
       candidates << QStringLiteral ("qtbase_zh_CN") << QStringLiteral ("qtbase_zh_TW");
