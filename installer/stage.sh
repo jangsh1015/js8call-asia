@@ -53,12 +53,5 @@ for _ in 1 2 3 4; do
   copy_missing_deps
 done
 
-# Hamlib's rigctl/rigctld are useful for diagnostics and "rigctl" style control
-for tool in rigctl rigctld; do
-  if [ -f "$MINGW_PREFIX/bin/$tool.exe" ]; then
-    cp "$MINGW_PREFIX/bin/$tool.exe" "$APP/${tool}-local.exe"
-  fi
-done
-
 echo "---- staged files ----"
 ls -la "$APP"
