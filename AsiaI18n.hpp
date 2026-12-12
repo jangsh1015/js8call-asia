@@ -20,6 +20,7 @@
 #include <QSet>
 #include <QString>
 
+class QEvent;
 class QTranslator;
 class QWidget;
 

@@ -29,7 +29,7 @@ pacman -S --noconfirm --needed --overwrite '*' \
   mingw-w64-ucrt-x86_64-qt6-serialport \
   mingw-w64-ucrt-x86_64-qt6-tools \
   mingw-w64-ucrt-x86_64-nsis \
-  make curl tar zip
+  make curl tar zip diffutils
 
 echo "== toolchain =="
 gcc --version | head -1
@@ -43,6 +43,7 @@ if [ ! -f "$MINGW_PREFIX/lib/pkgconfig/hamlib.pc" ]; then
   tar -xzf /tmp/hamlib.tar.gz -C /tmp
   (
     cd "/tmp/hamlib-${HAMLIB_VERSION}"
+    CFLAGS="-O2 -std=gnu17" \
     ./configure \
       --prefix="$MINGW_PREFIX" \
       --disable-doc \
@@ -59,6 +60,7 @@ pkg-config --modversion hamlib
 echo "== configure js8call =="
 cmake -S . -B build -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_C_FLAGS="-std=gnu17" \
   -DJS8_ASIA_NO_OMNIRIG=ON \
   -DWSJT_CREATE_WINMAIN=ON
 
