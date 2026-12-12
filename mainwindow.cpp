@@ -2,9 +2,11 @@
 #include "mainwindow.h"
 #include "AsiaI18n.hpp"
 #include "AsiaTranslate.hpp"
+#include "asia_version.hpp"
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QFile>
+#include <QLabel>
 #include <QMenuBar>
 #include <QSignalBlocker>
 #include <QTextBrowser>
@@ -3025,7 +3027,7 @@ void MainWindow::createStatusBar()                           //createStatusBar
 {
   tx_status_label.setAlignment (Qt::AlignCenter);
   tx_status_label.setMinimumSize (QSize  {150, 18});
-  tx_status_label.setStyleSheet ("QLabel{background-color: #22ff22}");
+  tx_status_label.setStyleSheet ("QLabel{background-color: #22ff22; color:#222222}");
   tx_status_label.setFrameStyle (QFrame::Panel | QFrame::Sunken);
   statusBar()->addWidget (&tx_status_label);
 
@@ -3037,7 +3039,7 @@ void MainWindow::createStatusBar()                           //createStatusBar
 
   mode_label.setAlignment (Qt::AlignCenter);
   mode_label.setMinimumSize (QSize {80, 18});
-  mode_label.setStyleSheet ("QLabel{background-color: #6699ff}");
+  mode_label.setStyleSheet ("QLabel{background-color: #6699ff; color:#222222}");
   mode_label.setFrameStyle (QFrame::Panel | QFrame::Sunken);
   mode_label.setText("JS8");
   statusBar()->addWidget (&mode_label);
@@ -4671,7 +4673,7 @@ void MainWindow::guiUpdate()
         tx_status_label.setStyleSheet ("QLabel{background-color: #000; color:#fff}");
         tx_status_label.setText ("Idle timeout");
       } else {
-        tx_status_label.setStyleSheet("QLabel{background-color: #22ff22}");
+        tx_status_label.setStyleSheet("QLabel{background-color: #22ff22; color:#222222}");
         tx_status_label.setText (m_decoderBusy ? "Decoding" : "Receiving");
       }
       transmitDisplay(false);
@@ -11210,6 +11212,10 @@ void MainWindow::setupAsiaMenu()
     auto * guideAction = menu->addAction (tr ("Setup guide (radio, audio, 40 m)"));
     connect (guideAction, &QAction::triggered, this, &MainWindow::asiaShowSetupGuide);
 
+    menu->addSeparator ();
+    auto * aboutAction = menu->addAction (tr ("About JS8Call Asia (DS2YTO)"));
+    connect (aboutAction, &QAction::triggered, this, &MainWindow::asiaShowAbout);
+
     AsiaI18n::instance ()->translateTree (menu);
 }
 
@@ -11291,6 +11297,13 @@ void MainWindow::asiaShowSetupGuide ()
 
     auto * browser = new QTextBrowser {&dialog};
     browser->setOpenExternalLinks (true);
+    // The guide is written as a light document. Give it its own colours, so a
+    // dark desktop colour scheme cannot paint dark text on a dark page.
+    browser->setStyleSheet (QStringLiteral ("QTextBrowser { background-color: #ffffff; color: #202020; }"));
+    auto browser_palette = browser->palette ();
+    browser_palette.setColor (QPalette::Base, QColor {"#ffffff"});
+    browser_palette.setColor (QPalette::Text, QColor {"#202020"});
+    browser->setPalette (browser_palette);
     browser->setHtml (html);
     layout->addWidget (browser);
 
@@ -11300,5 +11313,44 @@ void MainWindow::asiaShowSetupGuide ()
     layout->addWidget (buttons);
 
     dialog.resize (940, 760);
+    dialog.exec ();
+}
+
+void MainWindow::asiaShowAbout ()
+{
+    auto * i18n = AsiaI18n::instance ();
+
+    // The credit is plain text in the dictionary and rich text here.
+    auto credit = i18n->translated (QStringLiteral ("Asia Language & Translation Extension by DS2YTO"));
+    credit.replace (QStringLiteral ("&"), QStringLiteral ("&amp;"));
+
+    auto const text =
+        QStringLiteral ("<h2>JS8Call Asia v%1</h2>"
+                        "%2<br/><br/>"
+                        "<strong>%3</strong><br/><br/>"
+                        "<a href=\"https://jangsh1015.github.io\">https://jangsh1015.github.io</a><br/>"
+                        "<a href=\"https://github.com/jangsh1015/js8call-asia\">https://github.com/jangsh1015/js8call-asia</a>")
+        .arg (QString {JS8CALL_ASIA_VERSION},
+              i18n->translated (QStringLiteral ("based on %1")).arg (program_version ()),
+              credit);
+
+    QDialog dialog {this};
+    dialog.setWindowTitle (i18n->translated (QStringLiteral ("About JS8Call Asia")));
+    auto * layout = new QVBoxLayout {&dialog};
+
+    auto * label = new QLabel {&dialog};
+    label->setTextFormat (Qt::RichText);
+    label->setText (text);
+    label->setWordWrap (true);
+    label->setAlignment (Qt::AlignCenter);
+    label->setTextInteractionFlags (Qt::TextBrowserInteraction);
+    label->setOpenExternalLinks (true);
+    layout->addWidget (label);
+
+    auto * buttons = new QDialogButtonBox {QDialogButtonBox::Close, &dialog};
+    connect (buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    connect (buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+    layout->addWidget (buttons);
+
     dialog.exec ();
 }

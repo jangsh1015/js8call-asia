@@ -14,7 +14,7 @@ Unicode true
 !define APP_NAME "JS8Call Asia"
 !define APP_VERSION "1.0.5"
 !define APP_BASE "2.3.2"
-!define APP_PUBLISHER "Seokhoon Jang (DS2YTO)"
+!define APP_PUBLISHER "DS2YTO"
 !define APP_URL "https://github.com/jangsh1015/js8call-asia"
 !define APP_EXE "js8call.exe"
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\JS8CallAsia"

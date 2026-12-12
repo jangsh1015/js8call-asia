@@ -109,7 +109,9 @@
            </size>
           </property>
           <property name="styleSheet">
-           <string notr="true">QFrame { background:black; }</string>
+           <string notr="true">QFrame { background:black;
+	color: #ffffff;
+ }</string>
           </property>
           <property name="frameShape">
            <enum>QFrame::Shape::NoFrame</enum>
@@ -266,11 +268,13 @@
 	background-repeat:no-repeat;
 	border:1px solid;
 	border-radius:2px;
-}
+	color: #ffffff;
+ }
 
 QPushButton:pressed {
-	background-color:#222;	
-}</string>
+	background-color:#222;
+	color: #ffffff;
+ }</string>
                     </property>
                    </widget>
                   </item>
@@ -305,11 +309,13 @@ QPushButton:pressed {
 	background-repeat:no-repeat;
 	border:1px solid;
 	border-radius:2px;
-}
+	color: #ffffff;
+ }
 
 QPushButton:pressed {
-	background-color:#222;	
-}</string>
+	background-color:#222;
+	color: #ffffff;
+ }</string>
                     </property>
                    </widget>
                   </item>
@@ -384,7 +390,9 @@ color : white;
            <item>
             <widget class="QFrame" name="frame_6">
              <property name="styleSheet">
-              <string notr="true">QFrame, QLabel { background-color : black; }</string>
+              <string notr="true">QFrame, QLabel { background-color : black;
+	color: #ffffff;
+ }</string>
              </property>
              <property name="frameShape">
               <enum>QFrame::Shape::NoFrame</enum>
@@ -549,11 +557,13 @@ color : white;
 	border-style:solid;
 	border-width:0px;
 	border-radius:2px;
+	color: #222222;
  }
 
 QPushButton:checked { 
   background-color:#6699ff;
-}</string>
+	color: #222222;
+ }</string>
              </property>
              <property name="frameShape">
               <enum>QFrame::Shape::NoFrame</enum>
@@ -621,15 +631,18 @@ QPushButton:checked {
 	border-style:solid;
 	border-width:0px;
 	border-radius:2px;
+	color: #222222;
  }
 
 QPushButton:checked { 
   background-color:#22FF22;
-}
+	color: #222222;
+ }
 
 QPushButton[transmitting=&quot;true&quot;] {
   background-color:#FF2222;
-}</string>
+	color: #ffffff;
+ }</string>
                 </property>
                 <property name="text">
                  <string>TX</string>
@@ -684,11 +697,13 @@ QPushButton[transmitting=&quot;true&quot;] {
 	border-style:solid;
 	border-width:0px;
 	border-radius:2px;
+	color: #222222;
  }
 
 QPushButton:checked { 
   background-color:#22FF22;
-}</string>
+	color: #222222;
+ }</string>
                 </property>
                 <property name="text">
                  <string>RX</string>
@@ -746,11 +761,13 @@ QPushButton:checked {
 	border-style:solid;
 	border-width:0px;
 	border-radius:2px;
+	color: #222222;
  }
 
 QPushButton:checked { 
   background-color:#6699ff;
-}</string>
+	color: #222222;
+ }</string>
                 </property>
                 <property name="text">
                  <string>LOG</string>
@@ -799,11 +816,13 @@ QPushButton:checked {
 	border-style:solid;
 	border-width:0px;
 	border-radius:2px;
+	color: #222222;
  }
 
 QPushButton:checked { 
   background-color:#6699ff;
-}</string>
+	color: #222222;
+ }</string>
                 </property>
                 <property name="text">
                  <string>TUNE</string>
@@ -854,11 +873,13 @@ border-style:solid;
 border-width:0px;
 border-radius:2px;
 background-color:#6699ff;
-}
+	color: #222222;
+ }
 
 QPushButton:checked {
 background-color:#6699ff;
-}</string>
+	color: #222222;
+ }</string>
                 </property>
                 <property name="text">
                  <string>JS8</string>
@@ -910,11 +931,13 @@ background-color:#6699ff;
         border-style:solid;
         border-width:0px;
         border-radius:2px;
+	color: #222222;
  }
 
 QPushButton:checked {
   background-color:#6699ff;
-}</string>
+	color: #222222;
+ }</string>
                 </property>
                 <property name="text">
                  <string>SPOT</string>
@@ -1119,7 +1142,9 @@ QPushButton:checked {
           <bool>true</bool>
          </property>
          <property name="styleSheet">
-          <string notr="true">QTextEdit { background-color:#ffeaa7; }</string>
+          <string notr="true">QTextEdit { background-color:#ffeaa7;
+	color: #222222;
+ }</string>
          </property>
          <property name="undoRedoEnabled">
           <bool>false</bool>
@@ -1144,17 +1169,21 @@ QPushButton:checked {
           </font>
          </property>
          <property name="styleSheet">
-          <string notr="true">QTextEdit { background:rgb(255, 255, 255); }
+          <string notr="true">QTextEdit { background:rgb(255, 255, 255);
+	color: #222222;
+ }
 
 QTextEdit[readOnly=&quot;true&quot;] { 
 	background:#EEE;
 	font-style:italic;
-}
+	color: #222222;
+ }
 
 QTextEdit[transmitting=&quot;true&quot;] { 
 	background:#EEE;
 	font-style:italic;
-}</string>
+	color: #222222;
+ }</string>
          </property>
          <property name="acceptRichText">
           <bool>false</bool>
@@ -1697,7 +1726,9 @@ color:#222;
               </size>
              </property>
              <property name="styleSheet">
-              <string notr="true">QWidget { background-color:black; }
+              <string notr="true">QWidget { background-color:black;
+	color: #ffffff;
+ }
 </string>
              </property>
              <layout class="QVBoxLayout" name="verticalLayout_11">
@@ -1760,13 +1791,16 @@ min-height:30px;
 }
 QPushButton[state=&quot;error&quot;] {
 background-color: red;
-}
+	color: #ffffff;
+ }
 QPushButton[state=&quot;warning&quot;] {
 background-color: orange;
-}
+	color: #222222;
+ }
 QPushButton[state=&quot;ok&quot;] {
 background-color: #22ff22;
-}</string>
+	color: #222222;
+ }</string>
                 </property>
                 <property name="text">
                  <string>CAT</string>
@@ -2004,7 +2038,7 @@ background-color: #22ff22;
     <bool>true</bool>
    </property>
    <property name="text">
-    <string>About &amp;JS8Call Asia</string>
+    <string>About &amp;JS8Call</string>
    </property>
   </action>
   <action name="actionErase_ALL_TXT">

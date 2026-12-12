@@ -1565,18 +1565,20 @@ void Configuration::impl::initialize_models ()
     SettingsGroup g {settings_, "Configuration"};
     find_audio_devices ();
   }
-  auto pal = ui_->callsign_line_edit->palette ();
-  if (my_callsign_.isEmpty ())
+  // These station details use fixed light backgrounds (pink while the callsign
+  // is still empty, white otherwise), so the text colour has to be set with
+  // them: a dark desktop colour scheme would otherwise draw white on white.
+  auto light_field = [this] (QColor background)
     {
-      pal.setColor (QPalette::Base, "#ffccff");
-    }
-  else
-    {
-      pal.setColor (QPalette::Base, Qt::white);
-    }
+      auto pal = ui_->callsign_line_edit->palette ();
+      pal.setColor (QPalette::Base, background);
+      pal.setColor (QPalette::Text, QColor {"#111111"});
+      pal.setColor (QPalette::PlaceholderText, QColor {"#666666"});
+      return pal;
+    };
 
-  ui_->callsign_line_edit->setPalette (pal);
-  ui_->grid_line_edit->setPalette (pal);
+  ui_->callsign_line_edit->setPalette (light_field (my_callsign_.isEmpty () ? QColor {"#ffccff"} : QColor {Qt::white}));
+  ui_->grid_line_edit->setPalette (light_field (QColor {Qt::white}));
   ui_->auto_switch_bands_check_box->setChecked(auto_switch_bands_);
   ui_->callsign_line_edit->setText (my_callsign_);
   ui_->grid_line_edit->setText (my_grid_.toUpper());

@@ -383,12 +383,13 @@ private:
                              QItemSelection const &);
   void setupJS8();
 
-  // JS8Call Asia: interface language menu, translation of outgoing text and
-  // the localised setup guide.
+  // JS8Call Asia: interface language menu, translation of outgoing text,
+  // the localised setup guide and the Asia credits.
   void setupAsiaMenu();
   void asiaTranslateInput(bool send_after);
   bool asiaBeforeTransmit();
   void asiaShowSetupGuide();
+  void asiaShowAbout();
 
   int freq() const { return m_freq; }
 

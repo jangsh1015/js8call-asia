@@ -983,7 +983,8 @@ radio interface behave as expected.</string>
 	border-color: black;
 	min-width: 5em;
 	padding: 3px;
-}</string>
+	color: #ffffff;
+ }</string>
            </property>
            <property name="text">
             <string>Test PTT</string>
@@ -2055,7 +2056,8 @@ transmitting periods.</string>
                  <bool>false</bool>
                 </property>
                 <property name="styleSheet">
-                 <string notr="true">background-color: rgb(255, 255, 255);</string>
+                 <string notr="true">background-color: rgb(255, 255, 255);
+	color: #222222;</string>
                 </property>
                 <property name="text">
                  <string>TextLabel</string>
@@ -2979,7 +2981,8 @@ Click, SHIFT+Click and, CRTL+Click to select items</string>
 
 QListView::item:alternate {
     background: #EEEEEE;
-}
+	color: #222222;
+ }
 
 QListView::item:selected {
     border: 1px solid #6a6ea9;
@@ -2988,17 +2991,20 @@ QListView::item:selected {
 QListView::item:selected:!active {
     background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
                                 stop: 0 #ABAFE5, stop: 1 #8588B2);
-}
+	color: #222222;
+ }
 
 QListView::item:selected:active {
     background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
                                 stop: 0 #6a6ea9, stop: 1 #888dd9);
-}
+	color: #ffffff;
+ }
 
 QListView::item:hover {
     background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
                                 stop: 0 #FAFBFE, stop: 1 #DCDEF1);
-}</string>
+	color: #222222;
+ }</string>
          </property>
          <property name="dragDropMode">
           <enum>QAbstractItemView::DragDropMode::InternalMove</enum>
@@ -3263,7 +3269,9 @@ QListView::item:hover {
                     </size>
                    </property>
                    <property name="styleSheet">
-                    <string notr="true">QLabel{background-color: #3498db}&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+                    <string notr="true">QLabel{background-color: #3498db;
+	color: #ffffff;
+ }&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;ui version=&quot;4.0&quot;&gt;
 &lt;widget name=&quot;__qt_fake_top_level&quot;&gt;
 &lt;widget class=&quot;QLabel&quot; name=&quot;labCQ&quot;&gt;
@@ -3282,7 +3290,9 @@ QListView::item:hover {
 &lt;/size&gt;
 &lt;/property&gt;
 &lt;property name=&quot;styleSheet&quot;&gt;
-&lt;string notr=&quot;true&quot;&gt;QLabel{background-color: #66ff66}&lt;/string&gt;
+&lt;string notr=&quot;true&quot;&gt;QLabel{background-color: #66ff66;
+	color: #222222;
+ }&lt;/string&gt;
 &lt;/property&gt;
 &lt;property name=&quot;text&quot;&gt;
 &lt;string&gt;K1ABC&lt;/string&gt;
@@ -3313,7 +3323,9 @@ QListView::item:hover {
                     </size>
                    </property>
                    <property name="styleSheet">
-                    <string notr="true">QLabel{background-color: #f1c40f}</string>
+                    <string notr="true">QLabel{background-color: #f1c40f;
+	color: #222222;
+ }</string>
                    </property>
                    <property name="text">
                     <string>K1ABC</string>
@@ -3368,7 +3380,9 @@ QListView::item:hover {
                     </size>
                    </property>
                    <property name="styleSheet">
-                    <string notr="true">QLabel{background-color: white}&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+                    <string notr="true">QLabel{background-color: white;
+	color: #222222;
+ }&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;ui version=&quot;4.0&quot;&gt;
 &lt;widget name=&quot;__qt_fake_top_level&quot;&gt;
 &lt;widget class=&quot;QLabel&quot; name=&quot;labCQ&quot;&gt;
@@ -3387,7 +3401,9 @@ QListView::item:hover {
 &lt;/size&gt;
 &lt;/property&gt;
 &lt;property name=&quot;styleSheet&quot;&gt;
-&lt;string notr=&quot;true&quot;&gt;QLabel{background-color: #66ff66}&lt;/string&gt;
+&lt;string notr=&quot;true&quot;&gt;QLabel{background-color: #66ff66;
+	color: #222222;
+ }&lt;/string&gt;
 &lt;/property&gt;
 &lt;property name=&quot;text&quot;&gt;
 &lt;string&gt;K1ABC&lt;/string&gt;
@@ -3418,7 +3434,9 @@ QListView::item:hover {
                     </size>
                    </property>
                    <property name="styleSheet">
-                    <string notr="true">QLabel{background-color: white}&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+                    <string notr="true">QLabel{background-color: white;
+	color: #222222;
+ }&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;ui version=&quot;4.0&quot;&gt;
 &lt;widget name=&quot;__qt_fake_top_level&quot;&gt;
 &lt;widget class=&quot;QLabel&quot; name=&quot;labCQ&quot;&gt;
@@ -3437,7 +3455,9 @@ QListView::item:hover {
 &lt;/size&gt;
 &lt;/property&gt;
 &lt;property name=&quot;styleSheet&quot;&gt;
-&lt;string notr=&quot;true&quot;&gt;QLabel{background-color: #66ff66}&lt;/string&gt;
+&lt;string notr=&quot;true&quot;&gt;QLabel{background-color: #66ff66;
+	color: #222222;
+ }&lt;/string&gt;
 &lt;/property&gt;
 &lt;property name=&quot;text&quot;&gt;
 &lt;string&gt;K1ABC&lt;/string&gt;
@@ -3475,7 +3495,9 @@ QListView::item:hover {
                     </size>
                    </property>
                    <property name="styleSheet">
-                    <string notr="true">QLabel{background-color: #66ff66}</string>
+                    <string notr="true">QLabel{background-color: #66ff66;
+	color: #222222;
+ }</string>
                    </property>
                    <property name="text">
                     <string>K1ABC</string>
@@ -3494,7 +3516,9 @@ QListView::item:hover {
                     </size>
                    </property>
                    <property name="styleSheet">
-                    <string notr="true">QLabel{background-color: #ff6666}</string>
+                    <string notr="true">QLabel{background-color: #ff6666;
+	color: #222222;
+ }</string>
                    </property>
                    <property name="text">
                     <string>K1ABC</string>
@@ -3572,7 +3596,9 @@ QListView::item:hover {
                     </size>
                    </property>
                    <property name="styleSheet">
-                    <string notr="true">QLabel{background-color: #ffff66}</string>
+                    <string notr="true">QLabel{background-color: #ffff66;
+	color: #222222;
+ }</string>
                    </property>
                    <property name="text">
                     <string>K1ABC</string>
@@ -3706,7 +3732,9 @@ QListView::item:hover {
                   </size>
                  </property>
                  <property name="styleSheet">
-                  <string notr="true">QLabel{background-color: #ffeaa7}</string>
+                  <string notr="true">QLabel{background-color: #ffeaa7;
+	color: #222222;
+ }</string>
                  </property>
                  <property name="text">
                   <string>K1ABC</string>
@@ -3765,7 +3793,9 @@ QListView::item:hover {
                <item row="8" column="0">
                 <widget class="QLabel" name="txForegroundLabel">
                  <property name="styleSheet">
-                  <string notr="true">QLabel{background-color: #ffeaa7}</string>
+                  <string notr="true">QLabel{background-color: #ffeaa7;
+	color: #222222;
+ }</string>
                  </property>
                  <property name="text">
                   <string>K1ABC</string>
@@ -3778,7 +3808,9 @@ QListView::item:hover {
                <item row="4" column="0">
                 <widget class="QLabel" name="rxForegroundLabel">
                  <property name="styleSheet">
-                  <string notr="true">QLabel{background-color: #ffeaa7}</string>
+                  <string notr="true">QLabel{background-color: #ffeaa7;
+	color: #222222;
+ }</string>
                  </property>
                  <property name="text">
                   <string>K1ABC</string>
@@ -3882,7 +3914,9 @@ QListView::item:hover {
                   </size>
                  </property>
                  <property name="styleSheet">
-                  <string notr="true">QLabel{background-color: #FFF}</string>
+                  <string notr="true">QLabel{background-color: #FFF;
+	color: #222222;
+ }</string>
                  </property>
                  <property name="text">
                   <string>K1ABC</string>
