@@ -12,7 +12,8 @@ Unicode true
 !endif
 
 !define APP_NAME "JS8Call Asia"
-!define APP_VERSION "2.3.2"
+!define APP_VERSION "1.0.5"
+!define APP_BASE "2.3.2"
 !define APP_PUBLISHER "Seokhoon Jang (DS2YTO)"
 !define APP_URL "https://github.com/jangsh1015/js8call-asia"
 !define APP_EXE "js8call.exe"
@@ -26,9 +27,9 @@ InstallDirRegKey HKLM "${UNINST_KEY}" "InstallLocation"
 RequestExecutionLevel admin
 BrandingText "${APP_NAME} ${APP_VERSION}"
 
-VIProductVersion "2.3.2.0"
+VIProductVersion "1.0.5.0"
 VIAddVersionKey /LANG=0 "ProductName" "${APP_NAME}"
-VIAddVersionKey /LANG=0 "FileDescription" "${APP_NAME} installer"
+VIAddVersionKey /LANG=0 "FileDescription" "${APP_NAME} ${APP_VERSION} (JS8Call ${APP_BASE})"
 VIAddVersionKey /LANG=0 "FileVersion" "${APP_VERSION}"
 VIAddVersionKey /LANG=0 "ProductVersion" "${APP_VERSION}"
 VIAddVersionKey /LANG=0 "LegalCopyright" "GPLv3 - JS8Call by Jordan Sherer KN4CRD, JS8Call Asia build"
