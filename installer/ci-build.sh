@@ -16,10 +16,6 @@ export PATH="$MINGW_PREFIX/bin:/usr/bin:$PATH"
 export MSYSTEM=UCRT64
 export PKG_CONFIG_PATH="$MINGW_PREFIX/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
 
-echo "== toolchain =="
-gcc --version | head -1
-cmake --version | head -1
-
 echo "== packages =="
 pacman -S --noconfirm --needed --overwrite '*' \
   mingw-w64-ucrt-x86_64-gcc \
@@ -34,6 +30,11 @@ pacman -S --noconfirm --needed --overwrite '*' \
   mingw-w64-ucrt-x86_64-qt6-tools \
   mingw-w64-ucrt-x86_64-nsis \
   make curl tar zip
+
+echo "== toolchain =="
+gcc --version | head -1
+cmake --version | head -1
+pkg-config --version
 
 echo "== hamlib ${HAMLIB_VERSION} =="
 if [ ! -f "$MINGW_PREFIX/lib/pkgconfig/hamlib.pc" ]; then
