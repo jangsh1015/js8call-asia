@@ -35,6 +35,19 @@ windeployqt \
   --dir "$APP" \
   "$APP/js8call.exe"
 
+# Qt's own translations (standard dialog buttons etc.); windeployqt does not
+# always pick them up from the MSYS2 layout, so copy the ones we load.
+TRDIR="$MINGW_PREFIX/share/qt6/translations"
+if [ -d "$TRDIR" ]; then
+  mkdir -p "$APP/translations"
+  for f in "$TRDIR"/qt_ko.qm "$TRDIR"/qt_ja.qm "$TRDIR"/qt_zh_CN.qm "$TRDIR"/qt_zh_TW.qm \
+           "$TRDIR"/qtbase_ko.qm "$TRDIR"/qtbase_ja.qm "$TRDIR"/qtbase_zh_CN.qm "$TRDIR"/qtbase_zh_TW.qm; do
+    if [ -f "$f" ]; then
+      cp -v "$f" "$APP/translations/"
+    fi
+  done
+fi
+
 # Everything else the binary and the deployed DLLs link against (Hamlib, FFTW,
 # GCC runtime, FFmpeg for Qt Multimedia ...) is copied from the MSYS2 tree.
 copy_missing_deps () {
