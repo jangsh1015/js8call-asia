@@ -979,7 +979,8 @@
                     <property name="styleSheet">
                      <string notr="true">QPushButton:checked { 
   font-weight:bold;
-  color:black;
+  background-color:#22FF22;
+  color:#111111;
 }</string>
                     </property>
                     <property name="text">
