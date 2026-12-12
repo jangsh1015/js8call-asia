@@ -11,6 +11,11 @@ MINGW_PREFIX="${MINGW_PREFIX:-/ucrt64}"
 HAMLIB_VERSION="${HAMLIB_VERSION:-4.7.2}"
 JOBS="$(nproc)"
 
+# The runner shell is started without the toolchain on PATH.
+export PATH="$MINGW_PREFIX/bin:/usr/bin:$PATH"
+export MSYSTEM=UCRT64
+export PKG_CONFIG_PATH="$MINGW_PREFIX/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+
 echo "== toolchain =="
 gcc --version | head -1
 cmake --version | head -1
