@@ -1,0 +1,108 @@
+name: Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up MSYS2 (MinGW64, Qt6, Hamlib, FFTW, Boost)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-ninja
+            mingw-w64-x86_64-pkgconf
+            mingw-w64-x86_64-boost
+            mingw-w64-x86_64-fftw
+            mingw-w64-x86_64-hamlib
+            mingw-w64-x86_64-qt6-base
+            mingw-w64-x86_64-qt6-multimedia
+            mingw-w64-x86_64-qt6-serialport
+            mingw-w64-x86_64-qt6-tools
+
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DJS8_ASIA_NO_OMNIRIG=ON \
+            -DWSJT_CREATE_WINMAIN=ON
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Stage application files (Qt, Hamlib, FFTW, runtime DLLs, docs)
+        run: bash installer/stage.sh
+
+      - name: Install NSIS
+        shell: pwsh
+        run: choco install nsis --no-progress -y
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $makensis = @(
+            'C:\Program Files (x86)\NSIS\makensis.exe',
+            'C:\Program Files\NSIS\makensis.exe'
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $makensis) { $makensis = (Get-ChildItem -Path 'C:\' -Filter makensis.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1).FullName }
+          if (-not $makensis) { throw 'makensis.exe not found' }
+          $stage = (Resolve-Path 'dist/app').Path
+          & $makensis /DSTAGE="$stage" /DOUTFILE="dist\JS8Call-Asia-Setup.exe" installer\js8call-asia.nsi
+          if ($LASTEXITCODE -ne 0) { throw "makensis failed: $LASTEXITCODE" }
+          if (-not (Test-Path 'dist\JS8Call-Asia-Setup.exe')) { throw 'installer not produced' }
+          Get-Item 'dist\JS8Call-Asia-Setup.exe' | Format-List Name,Length
+
+      - name: Build portable zip
+        shell: pwsh
+        run: Compress-Archive -Path 'dist/app/*' -DestinationPath 'dist/JS8Call-Asia-portable.zip' -Force
+
+      - name: Show result
+        shell: pwsh
+        run: Get-ChildItem dist | Format-Table Name,Length
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JS8Call-Asia-Windows
+          path: |
+            dist/JS8Call-Asia-Setup.exe
+            dist/JS8Call-Asia-portable.zip
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $notes = "JS8Call Asia $tag - Windows installer. UI: Korean / Japanese / Chinese / English. See README for the setup guide."
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag 'dist/JS8Call-Asia-Setup.exe' 'dist/JS8Call-Asia-portable.zip' --title "JS8Call Asia $tag" --notes $notes
+          } else {
+            gh release upload $tag 'dist/JS8Call-Asia-Setup.exe' 'dist/JS8Call-Asia-portable.zip' --clobber
+          }
