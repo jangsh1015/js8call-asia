@@ -1,7 +1,19 @@
 #include "about.h"
 #include <QString>
+#include "AsiaI18n.hpp"
+#include "asia_version.hpp"
 #include "revision_utils.hpp"
 #include "ui_about.h"
+
+namespace
+{
+  // Look a UI string up in the Asia dictionary so the About window speaks the
+  // interface language the same way the rest of the program does.
+  QString asia (char const * source)
+  {
+    return AsiaI18n::instance ()->translated (QString::fromUtf8 (source));
+  }
+}
 
 CAboutDlg::CAboutDlg(QWidget *parent) :
   QDialog(parent),
@@ -9,8 +21,23 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
 {
   ui->setupUi(this);
 
-  ui->labelTxt->setText (QString{"<h2>%1</h2><br />"
+  // The Asia credit is plain text in the dictionary and rich text here.
+  QString credit = asia ("Asia Language & Translation Extension by DS2YTO");
+  credit.replace (QStringLiteral ("&"), QStringLiteral ("&amp;"));
 
+  auto const header =
+    QStringLiteral ("<h2>JS8Call Asia v%1</h2>"
+                    "%2<br/><br/>"
+
+                    "<strong>%3</strong><br/>"
+                    "<a href=\"https://jangsh1015.github.io\">https://jangsh1015.github.io</a><br/>"
+                    "<a href=\"https://github.com/jangsh1015/js8call-asia\">https://github.com/jangsh1015/js8call-asia</a>"
+                    "<br /><br />")
+    .arg (QString {JS8CALL_ASIA_VERSION},
+          asia ("based on %1").arg (program_version ()),
+          credit);
+
+  ui->labelTxt->setText (header + QStringLiteral (
                          "JS8Call is a derivative of the WSJT-X application, "
                          "restructured and redesigned for message passing. <br/>"
                          "It is not supported by nor endorsed by the WSJT-X "
@@ -37,7 +64,7 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
                          "VK1MIC, "
                          "W0FW, "
                          "W6BAZ,</strong><br/><br/>and the many other amateur radio operators who have helped<br/>"
-                         "bring JS8Call into the world."}.arg(program_version()));
+                         "bring JS8Call into the world."));
 }
 
 CAboutDlg::~CAboutDlg()
