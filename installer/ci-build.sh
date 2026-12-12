@@ -30,6 +30,7 @@ pacman -S --noconfirm --needed --overwrite '*' \
   mingw-w64-ucrt-x86_64-qt6-tools \
   mingw-w64-ucrt-x86_64-nsis \
   mingw-w64-ucrt-x86_64-readline \
+  mingw-w64-ucrt-x86_64-libusb \
   make curl tar zip diffutils
 
 echo "== toolchain =="
